@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #FFF6F9;
+  --color-surface: #FFFFFF;
+  --color-surface-warm: #FCEEF4;
+  --color-ink: #24141B;
+  --color-ink-muted: #664B57;
+  --color-ink-subtle: #8C6F7C;
+  --color-border-warm: #F1D5E1;
+  --color-accent: #C83E6B;
+  --color-accent-hover: #AE2F59;
+  --color-accent-soft: #FDEBF1;
+  --color-safe: #1A7550;
+  --color-safe-soft: #EBF7F2;
+  --color-warn: #A15C07;
+  --color-warn-soft: #FEF5E7;
+  --color-danger: #B42318;
+  --color-danger-soft: #FEEFEE;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background: linear-gradient(135deg, #FFF5F8 0%, #FFF9FB 48%, #FCECF3 100%);
+    background-attachment: fixed;
+    color: var(--color-ink);
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.twiggy-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.twiggy-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.twiggy-scroll::-webkit-scrollbar-thumb {
+  background: #E8C5D4;
+  border-radius: 999px;
+}
+
+.twiggy-scroll::-webkit-scrollbar-thumb:hover {
+  background: #D6A2B8;
+}
+
+@keyframes auth-marquee-up {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes auth-marquee-down {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes auth-orb-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -22px, 0) scale(1.08);
+  }
+}
+
+@keyframes auth-orb-drift-alt {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-24px, 26px, 0) scale(0.95);
+  }
+}
+
+@keyframes auth-kenburns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes auth-float-gentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(-1deg);
+  }
+}
+
+@keyframes auth-float-gentle-alt {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(3deg);
+  }
+  50% {
+    transform: translate3d(0, 14px, 0) rotate(1deg);
+  }
+}
+
+.auth-marquee-up {
+  animation: auth-marquee-up 34s linear infinite;
+  will-change: transform;
+}
+
+.auth-marquee-up-slow {
+  animation: auth-marquee-up 44s linear infinite;
+  will-change: transform;
+}
+
+.auth-marquee-down {
+  animation: auth-marquee-down 38s linear infinite;
+  will-change: transform;
+}
+
+.app-marquee-up {
+  animation: auth-marquee-up 72s linear infinite;
+  will-change: transform;
+}
+
+.app-marquee-up-slow {
+  animation: auth-marquee-up 88s linear infinite;
+  will-change: transform;
+}
+
+.app-marquee-down {
+  animation: auth-marquee-down 80s linear infinite;
+  will-change: transform;
+}
+
+.auth-orb-a {
+  animation: auth-orb-drift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.auth-orb-b {
+  animation: auth-orb-drift-alt 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.app-orb-a {
+  animation: auth-orb-drift 30s ease-in-out infinite;
+  will-change: transform;
+}
+
+.app-orb-b {
+  animation: auth-orb-drift-alt 36s ease-in-out infinite;
+  will-change: transform;
+}
+
+.auth-kenburns {
+  animation: auth-kenburns 9s ease-out infinite alternate;
+  will-change: transform;
+}
+
+.auth-float-card-a {
+  animation: auth-float-gentle 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.auth-float-card-b {
+  animation: auth-float-gentle-alt 8.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-marquee-up,
+  .auth-marquee-up-slow,
+  .auth-marquee-down,
+  .app-marquee-up,
+  .app-marquee-up-slow,
+  .app-marquee-down,
+  .auth-orb-a,
+  .auth-orb-b,
+  .app-orb-a,
+  .app-orb-b,
+  .auth-kenburns,
+  .auth-float-card-a,
+  .auth-float-card-b {
+    animation: none !important;
+  }
+}

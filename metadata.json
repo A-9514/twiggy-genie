@@ -1,0 +1,6 @@
+{
+  "name": "Twiggy Genie",
+  "description": "Order food from 120 restaurants across 6 Indian cities via AI chat or authenticated MCP server with code-enforced safety guardrails.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
